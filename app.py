@@ -10,7 +10,7 @@ app = Flask(__name__)
 STATIONS = [s.strip() for s in os.environ.get(
     "STATIONS", "Engraving 1,Engraving 2,Engraving 3").split(",") if s.strip()]
 ENGRAVERS = [n.strip() for n in os.environ.get(
-    "ENGRAVERS", "Halil Gurler,Manu Bekele,Maurice Williams").split(",") if n.strip()]
+    "ENGRAVERS", "Halil Gurler,Manu Bekele,Maurice Williams,Bo Norling").split(",") if n.strip()]
 FULFILLERS = [n.strip() for n in os.environ.get(
     "FULFILLERS",
     "Nic Cox,Jeffrey Kwan,Kadil Ladson,Shambria Green,Manu Bekele,"
