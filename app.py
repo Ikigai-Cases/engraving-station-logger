@@ -4,9 +4,11 @@ from datetime import datetime, timezone
 
 from flask import Flask, request, jsonify, render_template_string, redirect
 from sinks import make_sink, COLUMNS
+import engraving_records
 import fulfill_store
 
 app = Flask(__name__)
+app.register_blueprint(engraving_records.bp)
 STATIONS = [s.strip() for s in os.environ.get(
     "STATIONS", "Engraving 1,Engraving 2,Engraving 3").split(",") if s.strip()]
 ENGRAVERS = [n.strip() for n in os.environ.get(
@@ -362,7 +364,8 @@ def fulfill_page():
 def health():
     return jsonify(status="ok", stations=STATIONS, engravers=ENGRAVERS, fulfillers=FULFILLERS,
                    sink=os.environ.get("SINK", "csv"), idle_minutes=IDLE_SECONDS // 60,
-                   fulfill=fulfill_store.stats(), logged_in=dict(_current))
+                   fulfill=fulfill_store.stats(),
+                   engraving_records=engraving_records.stats(), logged_in=dict(_current))
 
 
 # ------------------------------- engraving -------------------------------

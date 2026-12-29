@@ -1,0 +1,24 @@
+{
+ "event": "engraving_complete",
+ "event_id": "ed001478-b078-4a2b-87d6-0929a9c4da18",
+ "engraver": "Test Engraver",
+ "engraving_text": "TEST NAME",
+ "method": "CNC",
+ "machine": "Test CNC",
+ "case": {
+  "lid": "Weekly Pill",
+  "case_type": "Weekly",
+  "product_code": "WPC",
+  "colour_code": "MATT",
+  "colour_name": "Matte",
+  "sku": "SPC-WPC-MATT"
+ },
+ "order_number": "#IC000001",
+ "scan": {
+  "value": "700000001",
+  "search_mode": "Tote"
+ },
+ "started_at": "2026-12-29T17:00:00+00:00",
+ "completed_at": "2026-12-29T17:03:20+00:00",
+ "duration_seconds": 200.0
+}
