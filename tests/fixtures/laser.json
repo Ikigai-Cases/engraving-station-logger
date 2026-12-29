@@ -1,0 +1,28 @@
+{
+ "event": "file_loaded",
+ "event_id": "98fbbf78-ce3f-41ea-a90e-8c24781578f3",
+ "engraver": "Test Engraver",
+ "engraving_text": "SUNDAY",
+ "method": "Laser",
+ "machine": "Test Laser",
+ "case": {
+  "pocket": "WEEKLY",
+  "size": "PILL",
+  "step": "ENGRAVING",
+  "side": "POCKET",
+  "selections": [
+   "PILL",
+   "SUNDAY"
+  ],
+  "sku": "SPC-WPC-MATT",
+  "colour_name": "Matte"
+ },
+ "order_number": "#IC000001",
+ "scan": {
+  "value": "700000001",
+  "search_mode": "Tote"
+ },
+ "file_key": "WEEKLY|PILL|SUNDAY",
+ "file_path": "C:/files/sunday.lbrn2",
+ "loaded_at": "2026-12-29T17:03:20+00:00"
+}

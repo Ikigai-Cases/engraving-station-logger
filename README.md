@@ -37,6 +37,7 @@ Tote Complete webhook listener (already built in `../shiphero-engraving-webhook`
 | File | Purpose |
 |---|---|
 | `app.py` | the Flask app: station picker, per-station scan page, `/log` endpoint |
+| `engraving_records.py` | `POST /engraving/record`: records from the CNC and laser software ([contract](docs/ENGRAVING-RECORDS.md)) |
 | `sinks.py` | CSV + Google-Sheet sinks and the column schema |
 | `requirements.txt`, `.env.example`, `render.yaml` | deps, config, Render blueprint |
 

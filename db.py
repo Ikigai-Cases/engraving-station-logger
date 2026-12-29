@@ -21,16 +21,20 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "")
 CONNECT_TIMEOUT = int(os.environ.get("PG_CONNECT_TIMEOUT", "8"))
 
 
-def connect():
+def connect(timeout=None):
+    """timeout: seconds to wait for the connection (default CONNECT_TIMEOUT). When
+    given, a connection that goes silent afterwards is dropped just as quickly."""
     if not DATABASE_URL:
         raise RuntimeError("DATABASE_URL is not set")
     # autocommit off by default; callers commit. row_factory gives dict rows.
     # keepalives so a long-idle background connection notices a dropped socket.
+    silent = {"tcp_user_timeout": timeout * 1000} if timeout else {}
     return psycopg.connect(
         DATABASE_URL,
         row_factory=dict_row,
-        connect_timeout=CONNECT_TIMEOUT,
+        connect_timeout=timeout or CONNECT_TIMEOUT,
         keepalives=1, keepalives_idle=30, keepalives_interval=10, keepalives_count=3,
+        **silent,
     )
 
 
