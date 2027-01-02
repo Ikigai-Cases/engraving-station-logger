@@ -70,6 +70,9 @@ SCAN_PAGE = """
 <!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{title_text}}</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/static/icons/favicon-48.png?v=1">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="Warehouse Logger">
 <style>
  :root{color-scheme:dark;--accent:{{accent}};--accentd:{{accentd}}} *{box-sizing:border-box}
  body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f1720;color:#e7eef7}
@@ -276,6 +279,9 @@ poll();setInterval(poll,20000);
 """
 
 HOME = """<!doctype html><html><head><meta charset=utf-8><title>Ikigai Warehouse Logger</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/static/icons/favicon-48.png?v=1">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="Warehouse Logger">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
  :root{color-scheme:dark} body{margin:0;font-family:system-ui,Arial;background:radial-gradient(120% 90% at 50% 0%,#15202b,#0f1720);color:#e7eef7;min-height:100vh;text-align:center;padding:40px 20px}
@@ -300,6 +306,9 @@ d.innerHTML='<a class="resume" href="'+l.url+'">&#8631; Resume: '+l.station+'</a
 </body></html>"""
 
 PICKER = """<!doctype html><html><head><meta charset=utf-8><title>{{title}}</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/static/icons/favicon-48.png?v=1">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="Warehouse Logger">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
  :root{color-scheme:dark} body{margin:0;font-family:system-ui,Arial;background:radial-gradient(120% 90% at 50% 0%,#15202b,#0f1720);color:#e7eef7;min-height:100vh;text-align:center;padding:40px 20px}
