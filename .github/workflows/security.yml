@@ -1,0 +1,57 @@
+# Two checks every Ikigai repo has. The same file sits in each (added 2 Jan 2027).
+#   leaked-passwords  every pull request: refuses a commit that contains a password, key or token.
+#   known-holes       every Monday: fails when a package this app installs has a known security hole that has a fix.
+#                     It never blocks a pull request, so an unrelated change is not held up by it.
+name: security
+on:
+  pull_request:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  leaked-passwords:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      # Go checks the download against its public checksum record.
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - run: '"$(go env GOPATH)/bin/gitleaks" git --redact --no-banner --log-opts="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}" .'
+  known-holes:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python packages
+        if: hashFiles('requirements*.txt') != ''
+        run: |
+          pip install -q pip-audit==2.10.1
+          bad=0
+          for f in requirements*.txt; do
+            echo "== $f"; pip-audit -r "$f" --progress-spinner off -f json -o audit.json || true
+            test -s audit.json || { echo "::error::$f could not be checked"; bad=1; continue; }
+            python3 - <<'PY' || bad=1
+          import json, sys
+          found = [(d["name"], d["version"], v["id"], v["fix_versions"]) for d in json.load(open("audit.json"))["dependencies"]
+                   for v in d.get("vulns", []) if v.get("fix_versions")]
+          for n, ver, i, fix in sorted(set((a, b, c, d[-1]) for a, b, c, d in found)):
+              print(f"::error::{n} {ver}: {i}, fixed in {fix}")
+          sys.exit(1 if found else 0)
+          PY
+            rm -f audit.json
+          done
+          exit $bad
+      - name: Node packages
+        if: hashFiles('package-lock.json') != ''
+        run: npm audit --omit=dev --audit-level=high
